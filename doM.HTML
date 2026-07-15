@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1">DOM</h1>
+        <input type="number " id="input"><br>
+        <input type="number" id="input2"><br>
+        <button type="submit" id="btn" onclick="addNum()">ADD</button>
+    <div id="show">
+
+    </div>
+    <form onsubmit="saveData()">
+        <label>Name: </label>
+        <input type="text" id="age">
+        <label> age: </label>
+        <input type="text" id="age">
+        <button  id="button" >submit</button>
+    </form>
+    <script>
+        function addNum(){
+        
+        
+        let val1=Number(document.getElementById("input").value)
+        let val2=Number(document.getElementById("input2").value)
+        let result=val1 + val2;
+        
+        let final= document.getElementById("show")
+        final.innerHTML=result
+        }
+        function saveData()
+        {
+            let name=document.getElementById("name").value
+            let age=document.getELementById("age").value
+            localStorage.setItem("name",name);
+            localStorage.setItem("age",age);
+            console.log(localStorage.getItem("name"))
+            alert("save successfully")
+        }
+
+    </script>
+</body>
+</html>

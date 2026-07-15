@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Tamil Movie Poster</title>
+    <style>
+        body {
+            background-color: #d62b2b;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        /* The Poster Box */
+        .poster {
+            width: 380px;
+            height: 580px;
+            background: linear-gradient(to bottom, rgba(189, 224, 11, 0.3), #12b3df), 
+                        url("C:\Users\Gandhi\Pictures\Screenshots\Screenshot 2026-01-03 201821.png") no-repeat center;
+            background-size: cover;
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            color: white;
+        }
+
+        .header {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #ff9d00; /* Gold color */
+        }
+
+        /* Movie Title */
+        .title {
+            font-size: 40px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin: 10px 0;
+            color: #ffcc00; 
+        }
+
+        /* Crew Credits Box */
+        .credits {
+            font-size: 9px;
+            text-transform: uppercase;
+            line-height: 1.6;
+            color: #bbb;
+            margin-bottom: 15px;
+        }
+
+        /* Release Info */
+        .release {
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        /* Watch Trailer Button */
+        .btn {
+            display: inline-block;
+            background-color: #ff5100; /* Orange/Red */
+            color: white;
+            text-decoration: none;
+            padding: 8px 20px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        
+        <div class="header">
+            A Vetrimaaran Film &bull; An Anirudh Musical
+        </div>
+
+        <div>
+            <h1 class="title">RAGHUVARAN</h1>
+            
+            <div class="credits">
+                STARRING DHANUSH &nbsp;|&nbsp; SAI PALLAVI<br>
+                MUSIC BY ANIRUDH RAVICHANDER<br>
+                PRODUCED BY KALAIPULI S. THANU
+            </div>
+
+            <div class="release">
+                DIWALI 2026 RELEASE
+            </div>
+
+            <a href="#" class="btn">Watch Teaser</a>
+        </div>
+
+    </div>
+
+</body>
+</html>

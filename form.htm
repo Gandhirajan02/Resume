@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Symposium Registration Form</title>
+    <link rel="Stylesheet" href="style.css">            
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .container {
+            width: 450px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            width: auto;
+        }
+
+        .btn {
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Symposium Registration Form</h2>
+
+    <form>
+        <label>Full Name:</label>
+        <input type="text" name="name" required>
+
+        <label>Register Number:</label>
+        <input type="text" name="regno" placeholder="Enter Register Number" required>
+
+        <label>College Name:</label>
+        <input type="text" name="college" required>
+
+        <label>Department:</label>
+        <input type="text" name="department" required>
+
+        <label>Year of Study:</label>
+        <select name="year">
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" name="phone" required>
+
+        <label>Gender:</label><br>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+        <br><br>
+
+        <label>Event Interested In:</label>
+        <select name="event">
+            <option>Paper Presentation</option>
+            <option>Project Presentation</option>
+            <option>Technical Quiz</option>
+            <option>Poster Presentation</option>
+            <option>Workshop</option>
+        </select>
+
+        <label>Additional Remarks:</label>
+        <textarea rows="4"></textarea>
+
+        <input type="checkbox" required>
+        I confirm that the above information is correct.
+        <br><br>
+
+        <input type="submit" value="Register" class="btn">
+    </form>
+</div>
+
+</body>
+</html>

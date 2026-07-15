@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Movie Poster Showcase</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #050505;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        /* Poster Container */
+        .poster {
+            width: 450px;
+            height: 700px;
+            background: linear-gradient(to top, #000000 25%, rgba(0, 0, 0, 0.4) 60%, rgba(0, 0, 0, 0.2) 100%), 
+                        url('https://images.unsplash.com/photo-1536440136628-849c177e76a1?q=80&w=1025&auto=format&fit=crop') no-repeat center center;
+            background-size: cover;
+            border-radius: 16px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(229, 9, 20, 0.1);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 40px 30px;
+            color: #ffffff;
+            overflow: hidden;
+            border: 1px solid #1a1a1a;
+        }
+
+        /* Subtle Film Grain Overlay Effect */
+        .poster::before {
+            content: " ";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            opacity: 0.03;
+            pointer-events: none;
+            background: url('data:image/svg+xml,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)"/%3E%3C/svg%3E');
+        }
+
+        /* Top Section: Studio & Laurel/Reviews */
+        .poster-header {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .studio-tag {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: #bbbbbb;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .reviews-container {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 15px;
+        }
+
+        .review-box {
+            max-width: 45%;
+        }
+
+        .stars {
+            color: #ffcc00;
+            font-size: 0.8rem;
+            margin-bottom: 3px;
+        }
+
+        .quote {
+            font-size: 0.65rem;
+            font-style: italic;
+            color: #e0e0e0;
+            line-height: 1.3;
+        }
+
+        .critic {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #888;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* Bottom Content Area */
+        .poster-footer {
+            text-align: center;
+            z-index: 2;
+        }
+
+        .tagline {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            color: #e50914; /* Cinematic Red accent */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .movie-title {
+            font-size: 3.2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            line-height: 0.95;
+            margin-bottom: 20px;
+            background: linear-gradient(to bottom, #ffffff 60%, #bbb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 4px 8px rgba(0, 0, 0, 0.9));
+        }
+
+        /* Detailed Billing Block */
+        .billing-block {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.52rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            line-height: 1.4;
+            color: #999999;
+            margin-bottom: 20px;
+            padding: 0 5px;
+            text-align: justify;
+        }
+
+        /* Release & Meta info */
+        .release-info {
+            margin-bottom: 20px;
+        }
+
+        .date {
+            font-size: 1.4rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .formats {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888888;
+        }
+
+        /* Interactive Footer Row */
+        .action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 15px;
+        }
+
+        .hashtag {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #666;
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            background-color: #ffffff;
+            color: #000000;
+            text-decoration: none;
+            padding: 8px 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background-color: #e50914;
+            color: #ffffff;
+            box-shadow: 0 0 15px rgba(229, 9, 20, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="poster">
+        
+        <div class="poster-header">
+            <div class="studio-tag">A Paradigm Media Group Production</div>
+            
+            <div class="reviews-container">
+                <div class="review-box">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"A visually breathtaking masterpiece."</p>
+                    <span class="critic">The Echo</span>
+                </div>
+                <div class="review-box">
+                    <div class="stars">★★★★</div>
+                    <p class="quote">"The most thrilling ride of the year."</p>
+                    <span class="critic">Global Cinema</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="poster-footer">
+            <p class="tagline"> there is no turning back</p>
+            <h1 class="movie-title">Chasing<br>Time</h1>
+            
+            <div class="billing-block">
+                METROPOLIS FILMS PRESENTS A PRODUCTION BY PARADIGM MEDIA GROUP A FILM BY JOHN DOE "CHASING TIME" STARRING JANE SMITH ROBERT DOWNEY MICHAEL J. FOX WITH IDRIS ELBA AND HELEN MIRREN MUSIC COMPOSED BY HANS ZIMMER COSTUME DESIGNER ELLEN MIROJNICK VISUAL EFFECTS SUPERVISOR DAN DELEEUW EDITOR SARAH JENKINS PRODUCTION DESIGNER NATHAN CROWLEY DIRECTOR OF PHOTOGRAPHY ALAN SMITHEE EXECUTIVE PRODUCERS DEBBIE JONES CHRIS MILLER PRODUCED BY KEVIN FEIGE WRITTEN BY TOM KNOTT DIRECTED BY JOHN DOE
+            </div>
+
+            <div class="release-info">
+                <div class="date">November 20, 2026</div>
+                <div class="formats">In Premium Large Formats and Dolby Cinema</div>
+            </div>
+
+            <div class="action-row">
+                <span class="hashtag">#ChasingTimeMovie</span>
+                <a href="https://example.com/tickets" class="cta-btn" target="_blank">Get Tickets</a>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
